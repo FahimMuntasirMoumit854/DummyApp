@@ -1,4 +1,4 @@
-// File 7: HeaderSection.kt
+// File: HeaderSection.kt (সম্পূর্ণ ফিক্সড)
 // ==========================================
 package com.example.myapp
 
@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
 
 @Composable
-fun HeaderSection(imageUrl: String) {
+fun HeaderSection(imageUrl: String, theme: AppTheme) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -40,3 +40,4 @@ fun HeaderSection(imageUrl: String) {
         )
     }
 }
+

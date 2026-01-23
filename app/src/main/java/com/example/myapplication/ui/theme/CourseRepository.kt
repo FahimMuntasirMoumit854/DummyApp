@@ -4,8 +4,7 @@ package com.example.myapp
 
 object CourseRepository {
 
-    // লোকাল ইমেজ রিসোর্স ব্যবহার করছি (নেট ইমেজের বদলে)
-    // এখন placeholder ইমেজ ব্যবহার করব
+
     val headerImage = "https://picsum.photos/400/200?random=1"
 
     fun getAllCourses(): List<Course> {

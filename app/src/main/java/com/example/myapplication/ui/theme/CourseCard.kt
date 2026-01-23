@@ -1,5 +1,3 @@
-// File 8: CourseCard.kt (Updated)
-// ==========================================
 package com.example.myapp
 
 import androidx.compose.foundation.Image
@@ -24,7 +22,7 @@ import androidx.compose.ui.unit.sp
 import coil.compose.rememberAsyncImagePainter
 
 @Composable
-fun CourseCard(course: Course) {
+fun CourseCard(course: Course, theme: AppTheme) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -34,7 +32,7 @@ fun CourseCard(course: Course) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color.White)
+                .background(theme.cardBackgroundColor)
                 .padding(12.dp)
         ) {
             // কোর্স ইমেজ
@@ -62,7 +60,7 @@ fun CourseCard(course: Course) {
                 text = course.name,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFF333333),
+                color = theme.textColor,
                 modifier = Modifier.padding(top = 12.dp)
             )
 
@@ -70,7 +68,7 @@ fun CourseCard(course: Course) {
             Text(
                 text = course.description,
                 fontSize = 14.sp,
-                color = Color(0xFF666666),
+                color = theme.secondaryTextColor,
                 modifier = Modifier.padding(top = 4.dp)
             )
 
