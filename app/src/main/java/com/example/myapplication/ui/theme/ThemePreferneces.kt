@@ -11,13 +11,11 @@ class ThemePreferences(context: Context) {
         private const val THEME_KEY = "is_dark_mode"
     }
 
-    // ডার্ক মোড সেভ করো
     fun setDarkMode(isDark: Boolean) {
         sharedPreferences.edit().putBoolean(THEME_KEY, isDark).apply()
     }
 
-    // সেভ করা ডার্ক মোড রিট্রিভ করো
     fun isDarkMode(): Boolean {
-        return sharedPreferences.getBoolean(THEME_KEY, false)  // ডিফল্ট: light mode
+        return sharedPreferences.getBoolean(THEME_KEY, false)
     }
 }

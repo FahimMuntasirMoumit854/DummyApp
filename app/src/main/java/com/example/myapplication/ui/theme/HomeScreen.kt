@@ -1,13 +1,10 @@
-// File: HomeScreen.kt (সম্পূর্ণ ফিক্সড)
-// ==========================================
 package com.example.myapp
-
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
@@ -24,9 +21,9 @@ fun HomeScreen(
     onBackClick: () -> Unit,
     theme: AppTheme,
     isDarkMode: MutableState<Boolean> = mutableStateOf(false),
-    onThemeToggle: () -> Unit = {}
+    onThemeToggle: () -> Unit = {},
+    onCourseSelect: (Course) -> Unit = {}
 ) {
-    val headerImage = CourseRepository.headerImage
     val courses = CourseRepository.getAllCourses()
 
     LazyColumn(
@@ -34,9 +31,9 @@ fun HomeScreen(
             .fillMaxSize()
             .background(theme.backgroundColor)
     ) {
-        // হেডার ইমেজ
+        // ইমেজ Carousel
         item {
-            HeaderSection(imageUrl = headerImage, theme = theme)
+            ImageCarousel(theme = theme)
         }
 
         // টাইটেল
@@ -52,7 +49,11 @@ fun HomeScreen(
 
         // কোর্সগুলো
         items(courses) { course ->
-            CourseCard(course = course, theme = theme)
+            CourseCard(
+                course = course,
+                theme = theme,
+                onClick = { onCourseSelect(course) }
+            )
         }
 
         // বটম স্পেস

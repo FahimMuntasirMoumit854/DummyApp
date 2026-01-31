@@ -1,3 +1,5 @@
+// File: WelcomeScreen.kt (TopBar ছাড়া)
+// ==========================================
 package com.example.myapp
 
 import androidx.compose.foundation.Image
@@ -40,12 +42,7 @@ fun WelcomeScreen(
             .fillMaxSize()
             .background(theme.backgroundColor)
     ) {
-        // টপ বার
-        TopBarWithToggle(
-            isDarkMode = isDarkMode.value,
-            onThemeToggle = onThemeToggle,
-            theme = theme
-        )
+        // কোনো TopBar নেই - সরাসরি কন্টেন্ট শুরু হয়
 
         // মেইন কন্টেন্ট
         Column(

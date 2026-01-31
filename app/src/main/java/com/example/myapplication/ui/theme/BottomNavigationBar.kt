@@ -1,22 +1,20 @@
 package com.example.myapp
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
+/**
+ * Bottom Navigation Bar component
+ * Displays navigation items with theme support for light/dark mode
+ */
 @Composable
 fun BottomNavigationBar(
     selectedItem: String,
@@ -27,8 +25,8 @@ fun BottomNavigationBar(
         modifier = Modifier
             .fillMaxWidth()
             .height(70.dp)
-            .background(Color(0xFF0D47A1))
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .background(theme.surfaceColor)  // ✅ FIXED: Use theme color instead of hardcoded
+            .padding(horizontal = 8.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -37,9 +35,8 @@ fun BottomNavigationBar(
                 item = item,
                 isSelected = selectedItem == item.route,
                 onClick = { onItemSelected(item) },
-                theme = theme
+                theme = theme  // ✅ FIXED: Pass theme to button component
             )
         }
     }
 }
-

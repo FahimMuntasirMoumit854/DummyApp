@@ -2,6 +2,7 @@ package com.example.myapp
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,19 +23,21 @@ import androidx.compose.ui.unit.sp
 import coil.compose.rememberAsyncImagePainter
 
 @Composable
-fun CourseCard(course: Course, theme: AppTheme) {
-    Card(
+fun CourseCard(
+    course: Course,
+    theme: AppTheme,
+    onClick: () -> Unit = {}
+) {
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        shape = RoundedCornerShape(12.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(theme.cardBackgroundColor)
+            .clickable { onClick() }
+            .padding(12.dp)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(theme.cardBackgroundColor)
-                .padding(12.dp)
-        ) {
+        Column {
             // কোর্স ইমেজ
             Box(
                 modifier = Modifier
@@ -64,7 +67,7 @@ fun CourseCard(course: Course, theme: AppTheme) {
                 modifier = Modifier.padding(top = 12.dp)
             )
 
-            // ডেসক্রিপশন
+            // ডেস্ক্রিপশন
             Text(
                 text = course.description,
                 fontSize = 14.sp,

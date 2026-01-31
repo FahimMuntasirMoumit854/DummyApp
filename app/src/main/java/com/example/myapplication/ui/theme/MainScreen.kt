@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Modifier
@@ -17,14 +15,15 @@ fun MainScreen(
     onPageChange: (String) -> Unit,
     theme: AppTheme,
     isDarkMode: MutableState<Boolean>,
-    onThemeToggle: () -> Unit
+    onThemeToggle: () -> Unit,
+    onCourseSelect: (Course) -> Unit
 ) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(theme.backgroundColor)
     ) {
-        // টপ বার - সব পেজে থাকবে
+        // টপ বার
         TopBarWithToggle(
             isDarkMode = isDarkMode.value,
             onThemeToggle = onThemeToggle,
@@ -43,7 +42,8 @@ fun MainScreen(
                     onBackClick = {},
                     theme = theme,
                     isDarkMode = isDarkMode,
-                    onThemeToggle = onThemeToggle
+                    onThemeToggle = onThemeToggle,
+                    onCourseSelect = onCourseSelect
                 )
                 "courses" -> CoursesScreen(theme = theme)
                 "community" -> CommunityScreen(theme = theme)
@@ -55,11 +55,13 @@ fun MainScreen(
                     onBackClick = {},
                     theme = theme,
                     isDarkMode = isDarkMode,
-                    onThemeToggle = onThemeToggle
+                    onThemeToggle = onThemeToggle,
+                    onCourseSelect = onCourseSelect
                 )
             }
         }
 
+        // বটম নেভিগেশন
         BottomNavigationBar(
             selectedItem = selectedBottomNav.value,
             onItemSelected = { item ->

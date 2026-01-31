@@ -1,5 +1,3 @@
-// File 2: Models.kt
-// ==========================================
 package com.example.myapp
 
 data class Course(

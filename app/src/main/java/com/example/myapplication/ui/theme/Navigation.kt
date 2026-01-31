@@ -8,8 +8,8 @@ import androidx.compose.runtime.remember
 fun AppNavigation(themePreferences: ThemePreferences) {
     val currentPage = remember { mutableStateOf("welcome") }
     val selectedBottomNav = remember { mutableStateOf("home") }
+    val selectedCourse = remember { mutableStateOf<Course?>(null) }
 
-    // SharedPreferences থেকে সেভ করা থিম লোড করো
     val isDarkMode = remember {
         mutableStateOf(themePreferences.isDarkMode())
     }
@@ -23,7 +23,6 @@ fun AppNavigation(themePreferences: ThemePreferences) {
             isDarkMode = isDarkMode,
             onThemeToggle = {
                 isDarkMode.value = !isDarkMode.value
-                // নতুন পছন্দ সেভ করো
                 themePreferences.setDarkMode(isDarkMode.value)
             }
         )
@@ -34,9 +33,32 @@ fun AppNavigation(themePreferences: ThemePreferences) {
             isDarkMode = isDarkMode,
             onThemeToggle = {
                 isDarkMode.value = !isDarkMode.value
-                // নতুন পছন্দ সেভ করো
                 themePreferences.setDarkMode(isDarkMode.value)
+            },
+            onCourseSelect = { course ->
+                selectedCourse.value = course
+                currentPage.value = "courseDetail"
             }
         )
+        "courseDetail" -> {
+            selectedCourse.value?.let { course ->
+                CourseDetailScreen(
+                    course = course,
+                    theme = currentTheme,
+                    onEnrollClick = { currentPage.value = "payment" },
+                    onBackClick = { currentPage.value = "main" }
+                )
+            }
+        }
+        "payment" -> {
+            selectedCourse.value?.let { course ->
+                PaymentScreen(
+                    course = course,
+                    theme = currentTheme,
+                    onPaymentSuccess = { currentPage.value = "main" },
+                    onBackClick = { currentPage.value = "courseDetail" }
+                )
+            }
+        }
     }
 }
